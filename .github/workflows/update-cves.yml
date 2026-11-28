@@ -1,0 +1,48 @@
+name: CVE tablosunu güncelle
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # 6 saatte bir
+  workflow_dispatch:          # Actions sekmesinden elle çalıştırma
+  repository_dispatch:
+    types: [cve-updated]      # CVE repolarından anında tetikleme (opsiyonel)
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-cves.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cves
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tabloyu oluştur
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python scripts/update_cves.py
+
+      - name: Değişiklik varsa commit at
+        run: |
+          if git diff --quiet README.md; then
+            echo "Değişiklik yok."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "docs: CVE tablosunu otomatik güncelle"
+          git push

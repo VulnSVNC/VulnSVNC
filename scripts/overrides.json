@@ -1,0 +1,10 @@
+{
+  "_aciklama": "Otomatik çıkarılan değeri beğenmediğin alanları burada ez. Alanlar: target, vuln, cvss, language. Yeni CVE'ler için buraya bir şey eklemen gerekmez.",
+  "CVE-2026-115904": { "target": "Topluyo App", "vuln": "OS Command Injection" },
+  "CVE-2026-125399": { "target": "Fluxion", "vuln": "Zero-Click, Unauthenticated OS Command Injection (`eval()` ile ESSID)" },
+  "CVE-2026-134753": { "target": "dsniff", "vuln": "Heap Buffer Overflow / RCE Risk (Out-of-Bounds Write)" },
+  "CVE-2026-133274": { "target": "THC-Hydra", "vuln": "`hydra-http-form.c` Set-Cookie Stack Buffer Overflow / DoS" },
+  "CVE-2026-136131": { "target": "hping", "vuln": "Out-of-Bounds Write in display_ipopt() via Record Route" },
+  "CVE-2026-133305": { "target": "sqlmap", "vuln": "Cross-Origin Credential Leakage" },
+  "CVE-2026-134758": { "target": "Wfuzz", "vuln": "Stored XSS via HTML Report Printer" }
+}
